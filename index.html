@@ -1,46 +1,97 @@
-<!DOCTYPE html>
-<html lang="no">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Magnar sin hjemmeside</title>
-
+<!doctype html>
+<html lang="nb"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Magnar Gregersen · Promptbibliotek</title>
 <style>
-body {
-    font-family: Arial, sans-serif;
-    background: #edf3f8;
-    text-align: center;
-    margin: 0;
-}
-header {
-    background: #153957;
-    color: white;
-    padding: 50px;
-}
-main {
-    padding: 40px;
-}
-a {
-    background: #1675b6;
-    color: white;
-    padding: 15px 30px;
-    border-radius: 8px;
-    text-decoration: none;
-    display: inline-block;
-}
+*{box-sizing:border-box}body{margin:0;background:#faf8f2;color:#102f38;font:17px/1.5 system-ui,sans-serif}header{background:#092f3b;color:white;position:relative;isolation:isolate;overflow:hidden}nav,main,.intro,footer{width:min(1150px,90%);margin:auto}nav,footer,.line,.tools,.row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}nav{height:78px;gap:30px;border-bottom:1px solid #ffffff38}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}.logo{margin-right:auto;font: bold 25px Georgia;display:flex;align-items:center;gap:12px}.logo svg{width:43px}.art{position:absolute;inset:0 0 0 auto;height:100%;width:auto;max-width:100%;z-index:-1}.intro{padding:54px 0 70px}h1,h2,h3,p{margin:0}h1,h2{font:normal clamp(42px,5.1vw,78px)/1.06 Georgia;letter-spacing:-.04em}h1 i{color:#ffbe88}.intro p{margin-top:20px;color:#e5efed;max-width:460px;font-size:19px}.over{font:bold 13px system-ui;letter-spacing:2.7px;text-transform:uppercase;color:#9de0cf;margin-bottom:16px}main{padding:40px 0}h2{font-size:clamp(34px,4vw,48px)}.line{justify-content:space-between}button,input,select,textarea{font:inherit;color:inherit;border:1px solid #c9d5d1;background:white;padding:11px 16px;border-radius:10px;max-width:100%}button,select{cursor:pointer}button{font-weight:600;font-size:16px;display:inline-flex;align-items:center;justify-content:center;gap:8px}button:hover,select:hover{border-color:#078879;background:#eef9f6}.primary,button.on{background:#08685f;color:white;border-color:#08685f}.primary:hover,.on:hover{background:#07504d}.tools{margin:26px 0 17px;gap:10px}.search{flex:1;position:relative;min-width:260px}.search input{width:100%;padding-left:48px}.search svg{position:absolute;left:16px;top:14px}.row{gap:9px}.row button{border-radius:30px;padding:7px 16px;font-size:15px}#count{margin-left:auto;font-size:15px;color:#51696b}#grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:23px 0}article{background:white;border:1px solid #dddeda;border-radius:17px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 4px 10px #15363706}.pic{position:relative;height:145px}.pic>svg{width:100%;height:100%;display:block}.fav{position:absolute;top:12px;right:12px;background:#fffef5ed;padding:9px;border:none;border-radius:50%}.type{position:absolute;left:14px;top:14px;background:#092d3bea;color:white;border-radius:6px;padding:4px 10px;font-size:13px;font-weight:600}.content{padding:20px;display:flex;flex:1;flex-direction:column}.content p{color:#4b6469;margin:8px 0 19px;font-size:16px}.content small{color:#087368;font-weight:650;margin-bottom:6px}h3{font: bold 25px Georgia}.content .line{margin-top:auto;gap:6px}.copy{padding:8px 12px}.plain{background:none;border:none;color:#08685f;padding:7px 0}footer{border-top:1px solid #c7d5d2;padding:26px 0 46px;font-size:15px}footer a{margin-right:auto}dialog{border:0;border-radius:18px;color:inherit;width:min(600px,94%);padding:26px}dialog::backdrop{background:#04232dc9}dialog h2{font-size:32px;flex:1;overflow-wrap:anywhere}dialog p{margin:16px 0;white-space:pre-wrap;overflow-wrap:anywhere}label{display:block;margin:14px 0;font-weight:600}label>*{display:block;width:100%;margin-top:5px;font-weight:400}textarea{resize:vertical}.note{font-size:15px;color:#506469}#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#102f38;color:white;padding:12px 22px;border-radius:12px;z-index:10;pointer-events:none}#toast:empty{display:none}article{min-width:0;overflow-wrap:anywhere}button svg,.search svg{width:21px;height:21px}#empty{grid-column:1/-1;padding:40px 0}
+@media(max-width:990px){#grid{grid-template-columns:repeat(2,1fr)}.intro p{max-width:350px}.art{width:100%;opacity:.8}nav{gap:16px;font-size:15px}.logo{font-size:22px}}
+@media(max-width:740px){nav{height:auto;padding:17px 0;gap:12px 20px}.logo{width:100%}.logo svg{width:34px}.art{height:230px;top:auto;width:100%;mask-image:linear-gradient(transparent,black 34%)}.intro{padding:30px 0 188px}.intro p{font-size:16px;margin-top:12px}.over{font-size:11px}.tools .search{flex-basis:100%}.tools select{flex:1;min-width:0;padding:10px 5px;font-size:15px}#count{width:100%}main{padding-top:28px}.row button{padding:7px 12px}footer{gap:12px}.pic{height:155px}}
+@media(max-width:620px){#grid{grid-template-columns:1fr}}
+
+
+@media(min-width:741px) and (max-width:1150px){.art{mask-image:linear-gradient(to right,transparent 0%,#0004 37%,black 63%)}.intro p{max-width:350px}}
 </style>
-</head>
-
-<body>
-<header>
-    <h1>Velkommen til Magnar sin hjemmeside</h1>
-    <p>Musikk, teknologi og kreative prosjekter</p>
+<header id="top">
+<nav><a class="logo" href="#top"><svg viewBox="0 0 50 50" fill="none"><circle cx="25" cy="19" r="13" fill="#ffb47b"/><path stroke="#8de0ce" stroke-width="3.5" d="M2 27q7 -5 15 0t16 0t15 0M5 35q5 -5 13 0t15 0t12 -1M13 42q9 5 24 -1"/></svg>Magnar Gregersen</a><a href="#bibliotek">Promptbibliotek</a><a href="https://gregersen.ws/" target="_blank" rel="noopener">Musikk og video ↗</a></nav>
+<div class="intro"><div class="over">Sotra · Vestlandet</div><h1>Fra idé til <i>bilde</i><br>og musikkvideo</h1><p>Her finner du prompter til bilder og filmklipp i Leonardo og OpenArt.</p></div>
 </header>
-
-<main>
-    <h2>Min første nettside på GitHub</h2>
-    <p>Her vil jeg presentere mine prosjekter.</p>
-    <a href="https://gregersen.ws">Besøk gregersen.ws</a>
-</main>
-</body>
-</html>
+<main id="bibliotek"><div class="line"><h2>Promptbibliotek</h2><button id="add" class="primary">＋ Ny prompt</button></div>
+<div class="tools"><div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input type="search" id="q" aria-label="Søk i biblioteket" placeholder="Søk etter fyr, sang, regn …"></div><select id="app" aria-label="Velg verktøy"><option value="">Alle verktøy</option><option>Leonardo</option><option>OpenArt</option></select><select id="kind" aria-label="Velg type"><option value="">Bilder og video</option><option>Bilde</option><option>Video</option></select></div>
+<div class="row" id="tabs"><button class="on">Alle</button><button>♡ Favoritter</button><button>Mine egne</button><span id="count" aria-live="polite"></span></div>
+<section id="grid"></section><p class="note" id="info">Egne prompter og favoritter lagres i denne nettleseren på denne enheten. Ta en sikkerhetskopi for å flytte dem til en annen enhet.</p></main>
+<footer><a href="#top">↑ Til toppen</a><button id="save">Last ned sikkerhetskopi</button><button id="load">Importer kopi</button><input type="file" hidden id="file" accept=".json"></footer>
+<dialog id="modal"><div class="line"><h2 id="title"></h2><button aria-label="Lukk" id="close">✕</button></div><div id="body"></div><div role="status" id="status"></div></dialog><div role="status" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);
+function scene(n,hero=false){
+let s=243+n,r=()=> (s=s*16807%2147483647)/2147483647;
+let [sky,mid,low,sea,far,dark]=[['#103d50','#f18b69','#ffd58e','#277e88','#8d6273','#092f3b'],['#3a506b','#cf8194','#ffca91','#44789b','#644969','#242744'],['#114256','#58b8ad','#ffde9f','#267e85','#487c85','#0b3542'],['#2c204c','#bf5370','#ffa455','#674879','#673256','#251c3b'],['#17374c','#5996ad','#ffcc9d','#37698a','#40637a','#102940']][n%5];
+let id=hero?'hero':'s'+n,grad=(a,b,c,d)=>'<linearGradient id="'+id+a+'" x2="0" y2="1"><stop stop-color="'+b+'"/><stop offset=".66" stop-color="'+c+'"/><stop offset="1" stop-color="'+d+'"/></linearGradient>';
+let out='<svg aria-hidden="true" viewBox="0 0 1000 440" preserveAspectRatio="'+(hero?'xMaxYMid':'xMidYMid')+' slice"><defs>'+grad('sky',sky,mid,low)+grad('sea',sea,dark,dark)+'<linearGradient id="shade"><stop stop-color="#092f3b"/><stop offset=".65" stop-color="#092f3b" stop-opacity="0"/></linearGradient></defs>';
+const path=(d,f)=>out+='<path d="'+d+'" fill="'+f+'"/>',rect=(x,y,w,h,c)=>out+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'"/>',circle=(x,y,a,c)=>out+='<circle cx="'+x+'" cy="'+y+'" r="'+a+'" fill="'+c+'"/>';
+rect(0,0,1000,310,'url(#'+id+'sky)');
+let sun=hero?650:580;
+for(let i=0;i<55;i++)circle(~~(r()*1000),~~(r()*145),r()*1.6,'#fff9');
+circle(sun,232,92,'#ffcd7920');circle(sun,232,72,'#ffd78233');circle(sun,232,54,'#fff3bc');
+for(let i=0;i<20;i++){let x=~~(r()*1000),y=~~(120+r()*148);path('M'+x+' '+y+'l80 -4 75 5 -185 2Z','#ffe0bc40')}
+for(let j=0;j<3;j++){let d='M0 320';for(let x=0;x<=1000;x+=10)d+='L'+x+' '+~~(265+j*24-Math.min(1,Math.abs(x-sun)/320)*(85+36*Math.sin(x/63+j*2)+20*Math.cos(x/24+j))+r()*10);path(d+'V320H0Z',[far,sea,dark][j])}
+rect(0,308,1000,132,'url(#'+id+'sea)');
+for(let i=0;i<195;i++){let y=~~(r()*130),x=i%2?~~(sun+(r()-.5)*(y+65)):~~(r()*1000);rect(x,308+y,~~(r()*39+2),1+r()*2,i%2?'#ffca87aa':'#9bdfed42')}
+for(let i=0;i<5;i++){let x=480+~~(r()*205),y=100+~~(r()*75);path('M'+x+' '+y+'q12 -2 17 6q6 -10 20 -9q-14 3 -19 15q-6 -8 -18 -12',dark)}
+if(hero||n%5===0){
+path('M665 440l27 -34 49 -7 43 -44 53 -11 28 -28 64 -6 71 -39V440Z',dark);
+path('M724 406l68 -51 48 -9 -36 14 -21 22Z M839 346l36 -33 37 -2 -36 11Z',sea);
+path('M777 349L794 174H831L846 349Z','#ffe4b5');path('M812 175h19l15 174h-33Z','#b26c58');path('M788 235h48l5 44h-58Z','#cb4735');rect(793,142,39,30,dark);rect(798,147,29,21,'#ffe489');path('M787 143l25 -19 26 19Z',dark);rect(811,112,3,19,dark);rect(781,172,62,7,dark);rect(801,306,13,42,dark);rect(804,199,7,18,dark);path('M798 148L390 95V186L798 166Z','#fff2b123');rect(851,285,75,38,'#cd5940');path('M841 286l25 -24h43l27 24Z',dark);rect(861,295,13,15,low);
+}else if(n%5===1){path('M290 440Q360 324 434 317Q510 305 472 272Q437 228 464 171Q493 114 553 139Q601 156 585 211L597 235L581 239Q579 278 554 275L552 309Q650 328 693 440Z',dark);path('M528 146Q431 99 385 207T251 302Q354 355 448 289L495 194Z',dark);circle(648,256,22,dark);path('M640 267l-34 54 16 8 35 -60M613 319h8v121h-8Z',dark)}
+else if(n%5===2){path('M300 297H699L643 351H362Z',dark);rect(395,225,145,71,'#fff0cb');rect(383,218,170,12,dark);rect(565,107,7,196,dark);path('M570 110l68 13 -68 16Z','#ed6544');for(let x=410;x<530;x+=42)rect(x,239,28,34,dark)}
+else if(n%5===3){for(let x=100;x<=900;x+=100){path('M'+x+' 0l-100 356h200Z','#ffda9c25');circle(x,76,14,low)}for(let x=0;x<1000;x+=59){let y=~~(r()*67)+290;circle(x,y,29,dark);rect(x-32,y+24,66,150,dark);path('M'+x+' '+(y+43)+'l-46 -99 9 -6 61 98Z',dark)}}
+else{for(let x=0;x<1000;x+=132){let y=170+~~(r()*70);path('M'+x+' 365V'+y+'l62 -60 62 60V365Z',[far,dark,'#b15c40'][x/132%3]);for(let j=0;j<3;j++)for(let k=0;k<3;k++)rect(x+16+j*36,y+10+k*43,18,25,k===j?low:sky)}}
+if(hero)rect(0,0,1000,440,'url(#shade)');
+return out+'</svg>'}
+document.querySelector('header').insertAdjacentHTML('afterbegin',scene(0,true).replace('<svg ','<svg class="art" '));
+const base=[
+['Fyret i stormen','Bilde','Et fyr på svabergene utenfor Sotra i dramatisk kveldslys.','Wide cinematic photograph of a white lighthouse with a red band on the exposed granite coast of Sotra, western Norway. Place the tower on the right third, windblown spray catching the last amber light on the left. Dark teal Atlantic swells, low storm clouds, realistic wet rocks. Natural contrast, 35mm lens, full 16:9 frame, no lettering or borders.'],
+['En strofe ved fjorden','Video','Lipsynk med en syngende kvinne ved et tre. 6 sekunder.','Use the reference portrait. One continuous six-second medium close-up of an adult woman leaning lightly against a tree beside a Norwegian fjord. She faces the camera and sings one gentle phrase with restrained expression. Keep her mouth unobstructed for lip sync, her eyes steady and her identity consistent. A breeze moves a few strands of hair. Locked camera, soft background, no cuts.'],
+['Fiskebåten kommer hjem','Video','En trebåt nærmer seg Bryggen i Bergen med måker over vågen. 8 sekunder.','Animate the reference boat in a single eight-second tracking shot from behind at water level. The traditional fishing boat moves steadily into Vågen in Bergen, with the colorful wooden facades of Bryggen on the left. A narrow V-shaped wake spreads behind the stern. Two gulls glide across the harbor. Preserve the boat, crew and buildings exactly. Smooth forward motion, no zoom.'],
+['Dans på kaien','Video','Linedance i kveldssol med hele dansegruppen i bildet. 6 sekunder.','Six-second locked wide shot of eight adult line dancers in two staggered rows on a wooden pier at sunset. All take two synchronized steps right, tap, then two steps left and tap. Relaxed shoulders, natural weight shifts, consistent spacing. Keep every dancer visible from head to toe with a little floor beneath the boots. No cuts or camera movement.'],
+['Regnvær på Bryggen','Bilde','Bergen i blåtime med varme vinduer og speilinger på våt brostein.','Photorealistic street-level view along Bryggen in Bergen during blue hour. Rows of ochre, red and white wooden merchant houses, warm window light reflected in wet cobblestones. One distant pedestrian carrying a dark umbrella. Fine rain backlit by street lamps, subtle film grain, realistic perspective, 16:9 edge to edge.'],
+['Lys over havet','Video','En rolig sløyfe med fyrlys, bølger og lett sjøsprøyt. 8 sekunder.','Create an eight-second seamless loop from the lighthouse image. Lock the camera and keep the horizon, tower and rocks perfectly still. Small waves rise and recede naturally while the beacon completes one smooth rotation. Match the final light direction and wave phase to the opening frame. No new objects, no camera drift.'],
+['Kvinnen ved kafévinduet','Bilde','Et nært portrett med regndråper på glasset og en kopp te.','Intimate cinematic portrait of an adult woman at a cafe window in Bergen, looking out at the rain. Her hands rest around a ceramic cup of tea. Soft side light, eyes in sharp focus, faint reflections on glass and warm distant lamps. Preserve the supplied face. Natural skin texture, 50mm lens, horizontal 16:9 composition.'],
+['Morgen på Sotra','Bilde','Naust, fiskebåt og stille sjø i tidlig morgensol.','Wide documentary photograph of a small sheltered inlet on Sotra, western Norway in 1967. A weathered red boathouse, wooden rowing boat, coiled hemp rope and smooth granite shore. Morning mist above still water, low sunlight from the left. No modern objects, restrained colors, realistic scale, 16:9.'],
+['Bandet på scenen','Bilde','Seks musikere i en norsk ungdomssal i 1967.','A 1967 Norwegian community hall concert, photographed from audience eye level. Six adult musicians on a modest stage: lead singer centered, two guitarists to the left, bassist and organist to the right, drummer behind. Vintage microphones, warm tungsten lights and a deep red curtain. Candid analog photograph, wide 16:9 frame.'],
+['Regn mot vinduet','Video','Rolig kameraføring mot et vindu med regndråper. 6 sekunder.','Animate the reference image in one quiet six-second shot. A few raindrops merge and slide slowly down the outside of the window. The person indoors blinks once and looks toward the harbor. Push forward very slightly while maintaining focus on the eyes. Keep reflections subtle and the face stable.'],
+['Måker over skjærgården','Video','Rolig sjø og måker som glir forbi et fyr. 6 sekunder.','Use the uploaded coastal still as the exact first frame. Over six seconds two distant gulls glide from left to right, one dipping briefly towards the sea. Tiny ripples catch the light. Buildings, rocky shoreline and horizon remain fixed. Natural speed, static camera, no transitions.'],
+['På vei langs sjøen','Bilde','En kvinne går langs en smal kystvei på Vestlandet.','An adult woman in a light summer jacket and jeans walking along a winding coastal road in western Norway. Three-quarter view, her gaze turned toward the distant mountains. Light breeze in her hair, wildflowers along the road, soft evening sun behind the hills. Keep the reference identity and full figure in frame, cinematic 16:9.']
+].map(([name,type,desc,prompt],i)=>({id:'p'+i,name,type,desc,prompt,app:'Begge',n:i}));
+let own=[],stars=[],tab=0,timer;
+const key='minside.magnar.v1',data=()=>JSON.stringify({own,stars}),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+function restore(str){
+let v=JSON.parse(str);
+if(!Array.isArray(v.own)||!Array.isArray(v.stars)||!v.own.every(o=>['name','desc','prompt','id'].every(k=>typeof o[k]==='string')&&/^u[0-9]+$/.test(o.id)&&['Bilde','Video'].includes(o.type)&&['Begge','Leonardo','OpenArt'].includes(o.app)))throw Error();
+own=v.own.map(o=>({...o,n:o.type==='Bilde'?12:13}));stars=v.stars.filter(x=>typeof x==='string')}
+try{restore(localStorage.getItem(key)||data())}catch{$('info').textContent='Kan ikke lese lokal lagring. Last ned en sikkerhetskopi før du lukker siden.'}
+function persist(){try{localStorage.setItem(key,data())}catch{$('info').textContent='Lagring er blokkert. Last ned en sikkerhetskopi før du lukker siden.';alert($('info').textContent)}}
+function notify(s){clearTimeout(timer);$('toast').textContent=s;timer=setTimeout(()=>$('toast').textContent='',2500)}
+const icon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M5 16H3V3H16V5"/></svg>';
+async function copy(o){try{await navigator.clipboard.writeText(o.prompt);if($('modal').open)$('status').textContent='Prompt kopiert';else notify('Prompt kopiert')}catch{show(o);$('status').innerHTML='<p>Marker og kopier teksten herfra.</p><textarea readonly rows="5">'+esc(o.prompt)+'</textarea>';$('status').lastChild.select()}}
+const norm=s=>s.toLowerCase().replaceAll('ø','o').replaceAll('æ','ae').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function render(){
+let list=[...own,...base].filter(o=>(!tab||(tab===1?stars.includes(o.id):own.includes(o)))&&(!$('kind').value||$('kind').value===o.type)&&(!$('app').value||o.app==='Begge'||$('app').value===o.app)&&norm($('q').value).trim().split(/\s+/).every(w=>norm([o.name,o.desc,o.type,o.prompt,o.app==='Begge'?'Leonardo OpenArt':o.app].join(' ')).includes(w)));
+$('count').textContent=list.length+(list.length===1?' prompt':' prompter');
+document.querySelectorAll('#tabs button').forEach((b,i)=>{b.classList.toggle('on',i===tab);b.setAttribute('aria-pressed',i===tab);b.onclick=()=>{tab=i;render()}});
+$('grid').innerHTML='';
+if(!list.length){$('grid').innerHTML='<div id="empty"><p>'+ (tab===1&&!stars.length?'Trykk på hjertet for å legge til en favoritt.':tab===2&&!own.length?'Velg «Ny prompt» for å legge til din første tekst.':'Ingen treff. Prøv et annet søkeord.')+'</p><button class="plain">Vis alle prompter</button></div>';$('empty').lastChild.onclick=reset}
+list.forEach((o,i)=>{
+let el=document.createElement('article'),fav=stars.includes(o.id);
+el.innerHTML='<div class="pic">'+scene(o.n).replaceAll('s'+o.n+'sky','a'+i+'sky').replaceAll('s'+o.n+'sea','a'+i+'sea')+'<span class="type">'+o.type+'</span><button class="fav" aria-pressed="'+fav+'" aria-label="Favoritt · '+esc(o.name)+'"><svg viewBox="0 0 24 24" stroke="'+(fav?'#c44437':'currentColor')+'" stroke-width="2" fill="'+(fav?'#c44437':'none')+'"><path d="M12 21 3 12C-2 5 7 0 12 6C17 0 26 5 21 12Z"/></svg></button></div><div class="content"><small>'+(o.app==='Begge'?'Leonardo · OpenArt':o.app)+'</small><h3>'+esc(o.name)+'</h3><p>'+esc(o.desc||o.prompt.slice(0,95))+'</p><div class="line"><button class="plain">Vis prompt →</button><button class="copy">'+icon+'Kopier</button></div></div>';
+el.querySelector('.fav').onclick=()=>{stars=fav?stars.filter(x=>x!==o.id):[...stars,o.id];persist();render()};el.querySelector('.copy').onclick=()=>copy(o);el.querySelector('.plain').onclick=()=>show(o);$('grid').append(el)})
+}
+function reset(){tab=0;for(let k of ['kind','app','q'])$(k).value='';render()}
+function openBox(t,html){$('title').textContent=t;$('body').innerHTML=html;$('status').textContent='';if(!$('modal').open)$('modal').showModal()}
+function show(o){let mine=own.includes(o);openBox(o.name,'<p>'+esc(o.prompt)+'</p><div class="row"><button class="primary" id="cp">Kopier prompt</button><button id="edit">'+(mine?'Rediger':'Lag egen versjon')+'</button>'+(mine?'<button id="del">Slett</button>':'')+'</div>');$('cp').onclick=()=>copy(o);$('edit').onclick=()=>edit(o);if(mine)$('del').onclick=()=>{if(confirm('Slette denne prompten?')){own=own.filter(x=>x!==o);stars=stars.filter(x=>x!==o.id);persist();$('modal').close();render()}}}
+function edit(o={}){let mine=own.includes(o);openBox(mine?'Rediger prompt':'Ny prompt','<form id="form"><label>Tittel<input name="name" required maxlength="100"></label><div class="row"><label>Verktøy<select name="app"><option>Begge</option><option>Leonardo</option><option>OpenArt</option></select></label><label>Type<select name="type"><option>Bilde</option><option>Video</option></select></label></div><label>Beskrivelse og søkeord<input name="desc" maxlength="200"></label><label>Prompt<textarea name="prompt" rows="6" required></textarea></label><p class="note">Lagres bare i denne nettleseren.</p><button class="primary">Lagre prompt</button></form>');
+let f=$('form');for(let k of ['name','app','type','desc','prompt'])if(o[k])f.elements[k].value=o[k];
+f.onsubmit=e=>{e.preventDefault();let a=Object.fromEntries(new FormData(f));if(!a.name.trim()||!a.prompt.trim())return $('status').textContent='Fyll ut tittel og prompt.';a.n=a.type==='Bilde'?12:13;if(mine)Object.assign(o,a);else own.unshift({...a,id:'u'+Date.now()});persist();$('modal').close();reset();tab=2;render();notify('Prompt lagt i Mine egne')}}
+$('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data()],{type:'application/json'}));a.download='mine-prompter.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+$('load').onclick=()=>$('file').click();$('file').onchange=async e=>{let f=e.target.files[0];if(!f)return;e.target.value='';try{let old=own,prev=stars;restore(await f.text());own.push(...old.filter(o=>!own.some(x=>x.id===o.id)));stars=[...new Set([...stars,...prev])];persist();reset();notify('Kopi importert')}catch{alert('Velg en gyldig JSON-kopi fra biblioteket.')}};
+$('close').onclick=()=>$('modal').close();$('add').onclick=()=>edit();$('q').oninput=$('kind').onchange=$('app').onchange=render;render();
+</script></html>
