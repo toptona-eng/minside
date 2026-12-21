@@ -12,17 +12,23 @@
 </style>
 <header id="top">
 <nav><a class="logo" href="#top"><svg viewBox="0 0 50 50" fill="none"><circle cx="25" cy="19" r="13" fill="#ffb47b"/><path stroke="#8de0ce" stroke-width="3.5" d="M2 27q7 -5 15 0t16 0t15 0M5 35q5 -5 13 0t15 0t12 -1M13 42q9 5 24 -1"/></svg>Magnar Gregersen</a><a href="#bibliotek">Promptbibliotek</a><a href="https://gregersen.ws/" target="_blank" rel="noopener">Musikk og video ↗</a></nav>
-<div class="intro"><div class="over">Sotra · Vestlandet</div><h1>Fra idé til <i>bilde</i><br>og musikkvideo</h1><p>Her finner du prompter til bilder og filmklipp i Leonardo og OpenArt.</p></div>
+<div class="intro"><div class="over">Sotra · Vestlandet</div><h1>Fra idé til <i>bilde</i><br>og musikkvideo</h1><p>Her finner du prompter til musikk i Suno og til bilder og filmklipp i Leonardo og OpenArt.</p></div>
 </header>
 <main id="bibliotek"><div class="line"><h2>Promptbibliotek</h2><button id="add" class="primary">＋ Ny prompt</button></div>
-<div class="tools"><div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input type="search" id="q" aria-label="Søk i biblioteket" placeholder="Søk etter fyr, sang, regn …"></div><select id="app" aria-label="Velg verktøy"><option value="">Alle verktøy</option><option>Leonardo</option><option>OpenArt</option></select><select id="kind" aria-label="Velg type"><option value="">Bilder og video</option><option>Bilde</option><option>Video</option></select></div>
-<div class="row" id="tabs"><button class="on">Alle</button><button>♡ Favoritter</button><button>Mine egne</button><span id="count" aria-live="polite"></span></div>
+<div class="tools"><div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input type="search" id="q" aria-label="Søk i biblioteket" placeholder="Søk etter fyr, country, regn …"></div><select id="app" aria-label="Velg verktøy"><option value="">Alle verktøy</option><option>Leonardo</option><option>OpenArt</option><option>Suno</option></select><select id="kind" aria-label="Velg type"><option value="">Alle typer</option><option>Bilde</option><option>Video</option><option>SUNo Styles</option></select></div>
+<div class="row" id="tabs"><button class="on">Alle</button><button>♡ Favoritter</button><button>Mine egne</button><button>♫ SUNo Styles</button><span id="count" aria-live="polite"></span></div>
 <section id="grid"></section><p class="note" id="info">Egne prompter og favoritter lagres i denne nettleseren på denne enheten. Ta en sikkerhetskopi for å flytte dem til en annen enhet.</p></main>
 <footer><a href="#top">↑ Til toppen</a><button id="save">Last ned sikkerhetskopi</button><button id="load">Importer kopi</button><input type="file" hidden id="file" accept=".json"></footer>
 <dialog id="modal"><div class="line"><h2 id="title"></h2><button aria-label="Lukk" id="close">✕</button></div><div id="body"></div><div role="status" id="status"></div></dialog><div role="status" id="toast"></div>
 <script>
 const $=id=>document.getElementById(id);
 function scene(n,hero=false){
+if(n>=13 && n%5===3){
+const color=['#166760','#75364d','#424079','#a04924','#215579','#583867'][(n-13)/5%6];
+let lines='';
+for(let i=0;i<80;i++){let h=10+Math.abs(Math.sin(i*.35+n)*Math.cos(i*.122+n))*118;lines+='<rect x="'+i*13+'" y="'+(215-h)+'" width="6" height="'+(2*h)+'" rx="3" fill="#ffdfaa" opacity=".55"/>'}
+return '<svg aria-hidden="true" viewBox="0 0 1000 440" preserveAspectRatio="xMidYMid slice"><rect width="1000" height="440" fill="'+color+'"/>'+lines+'<circle cx="500" cy="220" r="160" fill="#102534" stroke="#fff6" stroke-width="3"/>'+[148,135,122,109,96,83].map(r=>'<circle cx="500" cy="220" r="'+r+'" fill="none" stroke="#ffffff32" stroke-width="2"/>').join('')+'<circle cx="500" cy="220" r="65" fill="#ffc089"/><circle cx="500" cy="220" r="12" fill="#152539"/></svg>'}
+
 let s=243+n,r=()=> (s=s*16807%2147483647)/2147483647;
 let [sky,mid,low,sea,far,dark]=[['#103d50','#f18b69','#ffd58e','#277e88','#8d6273','#092f3b'],['#3a506b','#cf8194','#ffca91','#44789b','#644969','#242744'],['#114256','#58b8ad','#ffde9f','#267e85','#487c85','#0b3542'],['#2c204c','#bf5370','#ffa455','#674879','#673256','#251c3b'],['#17374c','#5996ad','#ffcc9d','#37698a','#40637a','#102940']][n%5];
 let id=hero?'hero':'s'+n,grad=(a,b,c,d)=>'<linearGradient id="'+id+a+'" x2="0" y2="1"><stop stop-color="'+b+'"/><stop offset=".66" stop-color="'+c+'"/><stop offset="1" stop-color="'+d+'"/></linearGradient>';
@@ -62,12 +68,21 @@ const base=[
 ['Måker over skjærgården','Video','Rolig sjø og måker som glir forbi et fyr. 6 sekunder.','Use the uploaded coastal still as the exact first frame. Over six seconds two distant gulls glide from left to right, one dipping briefly towards the sea. Tiny ripples catch the light. Buildings, rocky shoreline and horizon remain fixed. Natural speed, static camera, no transitions.'],
 ['På vei langs sjøen','Bilde','En kvinne går langs en smal kystvei på Vestlandet.','An adult woman in a light summer jacket and jeans walking along a winding coastal road in western Norway. Three-quarter view, her gaze turned toward the distant mountains. Light breeze in her hair, wildflowers along the road, soft evening sun behind the hills. Keep the reference identity and full figure in frame, cinematic 16:9.']
 ].map(([name,type,desc,prompt],i)=>({id:'p'+i,name,type,desc,prompt,app:'Begge',n:i}));
+const music='SUNo Styles';
+[
+['Country ved kysten','Varm countryballade med kvinnestemme og steelgitar.','Melodic country ballad, 84 BPM, warm low female lead, conversational phrasing, fingerpicked acoustic guitar, soft pedal steel replies, brushed snare and rounded bass. Intimate verses, open singable chorus, short instrumental outro.'],
+['Vise fra Vestlandet','Rolig norsk vise med akustisk gitar og fele.','Norwegian coastal folk ballad, gentle 6/8 sway, intimate male baritone, clear Norwegian diction, fingerstyle acoustic guitar, understated fiddle, upright bass and soft brushes. Let the melody breathe between lines. Quiet final verse.'],
+['To stemmer','Duett med vekselvis mannlig og kvinnelig vokal.','Acoustic pop duet, 88 BPM. Warm male baritone leads verse one, low intimate female alto leads verse two. Alternate solo lines in the bridge, then sing the final chorus together in close harmony. Restrained vibrato, piano, acoustic guitar, soft drums.'],
+['Dans fra sekstitallet','Folkpop med Hammondorgel og en dempet stortromme.','Late 1960s folk pop, 116 BPM, lilting dance groove, bright clean rhythm guitar, mellow Hammond organ, melodic bass and subdued kick drum. Clear female lead, light backing harmonies, memorable chorus, warm vintage studio sound.'],
+['Blues i blåtimens lys','Langsom blues med lav kvinnestemme og myk gitar.','Slow blues, 72 BPM, relaxed 12/8 shuffle, low intimate female vocal, natural tone, minimal vibrato, no belting or vocal runs. Clean electric guitar answers each vocal phrase, soft piano chords and a restrained rhythm section.'],
+['Melodisk poprock','Gitarbasert poprock med tydelig vokal og stort refreng.','Melodic pop rock, 108 BPM, expressive male lead with clear diction, clean electric guitar arpeggios in the verses, punchy acoustic drums and warm bass. Build to a wide anthemic chorus with layered guitars, then a short melodic guitar solo.']
+].forEach(([name,desc,prompt],i)=>base.push({name,desc,prompt,id:'m'+i,n:13+i*5,app:'Suno',type:music}));
 let own=[],stars=[],tab=0,timer;
 const key='minside.magnar.v1',data=()=>JSON.stringify({own,stars}),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 function restore(str){
 let v=JSON.parse(str);
-if(!Array.isArray(v.own)||!Array.isArray(v.stars)||!v.own.every(o=>['name','desc','prompt','id'].every(k=>typeof o[k]==='string')&&/^u[0-9]+$/.test(o.id)&&['Bilde','Video'].includes(o.type)&&['Begge','Leonardo','OpenArt'].includes(o.app)))throw Error();
-own=v.own.map(o=>({...o,n:o.type==='Bilde'?12:13}));stars=v.stars.filter(x=>typeof x==='string')}
+if(!Array.isArray(v.own)||!Array.isArray(v.stars)||!v.own.every(o=>['name','desc','prompt','id'].every(k=>typeof o[k]==='string')&&/^u[0-9]+$/.test(o.id)&&(o.type===music?o.app==='Suno':['Bilde','Video'].includes(o.type)&&['Begge','Leonardo','OpenArt'].includes(o.app))))throw Error();
+own=v.own.map(o=>({...o,n:o.type===music?13:o.type==='Bilde'?12:11}));stars=v.stars.filter(x=>typeof x==='string')}
 try{restore(localStorage.getItem(key)||data())}catch{$('info').textContent='Kan ikke lese lokal lagring. Last ned en sikkerhetskopi før du lukker siden.'}
 function persist(){try{localStorage.setItem(key,data())}catch{$('info').textContent='Lagring er blokkert. Last ned en sikkerhetskopi før du lukker siden.';alert($('info').textContent)}}
 function notify(s){clearTimeout(timer);$('toast').textContent=s;timer=setTimeout(()=>$('toast').textContent='',2500)}
@@ -75,9 +90,10 @@ const icon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
 async function copy(o){try{await navigator.clipboard.writeText(o.prompt);if($('modal').open)$('status').textContent='Prompt kopiert';else notify('Prompt kopiert')}catch{show(o);$('status').innerHTML='<p>Marker og kopier teksten herfra.</p><textarea readonly rows="5">'+esc(o.prompt)+'</textarea>';$('status').lastChild.select()}}
 const norm=s=>s.toLowerCase().replaceAll('ø','o').replaceAll('æ','ae').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 function render(){
-let list=[...own,...base].filter(o=>(!tab||(tab===1?stars.includes(o.id):own.includes(o)))&&(!$('kind').value||$('kind').value===o.type)&&(!$('app').value||o.app==='Begge'||$('app').value===o.app)&&norm($('q').value).trim().split(/\s+/).every(w=>norm([o.name,o.desc,o.type,o.prompt,o.app==='Begge'?'Leonardo OpenArt':o.app].join(' ')).includes(w)));
+$('add').textContent=$('app').value==='Suno'?'＋ Ny musikkstil':'＋ Ny prompt';
+let list=[...own,...base].filter(o=>(!tab||(tab===1?stars.includes(o.id):tab===3?o.type===music:own.includes(o)))&&(!$('kind').value||$('kind').value===o.type)&&(!$('app').value||(o.app==='Begge'&&$('app').value!=='Suno')||$('app').value===o.app)&&norm($('q').value).trim().split(/\s+/).every(w=>norm([o.name,o.desc,o.type,o.prompt,o.app==='Begge'?'Leonardo OpenArt':o.app].join(' ')).includes(w)));
 $('count').textContent=list.length+(list.length===1?' prompt':' prompter');
-document.querySelectorAll('#tabs button').forEach((b,i)=>{b.classList.toggle('on',i===tab);b.setAttribute('aria-pressed',i===tab);b.onclick=()=>{tab=i;render()}});
+document.querySelectorAll('#tabs button').forEach((b,i)=>{b.classList.toggle('on',i===tab);b.setAttribute('aria-pressed',i===tab);b.onclick=()=>{tab=i;if(i===3){$('app').value='Suno';$('kind').value=music;$('q').value=''}else if(i===0){reset();return}render()}});
 $('grid').innerHTML='';
 if(!list.length){$('grid').innerHTML='<div id="empty"><p>'+ (tab===1&&!stars.length?'Trykk på hjertet for å legge til en favoritt.':tab===2&&!own.length?'Velg «Ny prompt» for å legge til din første tekst.':'Ingen treff. Prøv et annet søkeord.')+'</p><button class="plain">Vis alle prompter</button></div>';$('empty').lastChild.onclick=reset}
 list.forEach((o,i)=>{
@@ -88,10 +104,16 @@ el.querySelector('.fav').onclick=()=>{stars=fav?stars.filter(x=>x!==o.id):[...st
 function reset(){tab=0;for(let k of ['kind','app','q'])$(k).value='';render()}
 function openBox(t,html){$('title').textContent=t;$('body').innerHTML=html;$('status').textContent='';if(!$('modal').open)$('modal').showModal()}
 function show(o){let mine=own.includes(o);openBox(o.name,'<p>'+esc(o.prompt)+'</p><div class="row"><button class="primary" id="cp">Kopier prompt</button><button id="edit">'+(mine?'Rediger':'Lag egen versjon')+'</button>'+(mine?'<button id="del">Slett</button>':'')+'</div>');$('cp').onclick=()=>copy(o);$('edit').onclick=()=>edit(o);if(mine)$('del').onclick=()=>{if(confirm('Slette denne prompten?')){own=own.filter(x=>x!==o);stars=stars.filter(x=>x!==o.id);persist();$('modal').close();render()}}}
-function edit(o={}){let mine=own.includes(o);openBox(mine?'Rediger prompt':'Ny prompt','<form id="form"><label>Tittel<input name="name" required maxlength="100"></label><div class="row"><label>Verktøy<select name="app"><option>Begge</option><option>Leonardo</option><option>OpenArt</option></select></label><label>Type<select name="type"><option>Bilde</option><option>Video</option></select></label></div><label>Beskrivelse og søkeord<input name="desc" maxlength="200"></label><label>Prompt<textarea name="prompt" rows="6" required></textarea></label><p class="note">Lagres bare i denne nettleseren.</p><button class="primary">Lagre prompt</button></form>');
+function edit(o={}){let mine=own.includes(o);openBox(mine?'Rediger prompt':'Ny prompt','<form id="form"><label>Tittel<input name="name" required maxlength="100"></label><div class="row"><label>Verktøy<select name="app"><option>Begge</option><option>Leonardo</option><option>OpenArt</option><option>Suno</option></select></label><label>Type<select name="type"><option>Bilde</option><option>Video</option><option>SUNo Styles</option></select></label></div><label>Beskrivelse og søkeord<input name="desc" maxlength="200"></label><label>Prompt<textarea name="prompt" rows="6" required></textarea></label><p class="note">Lagres bare i denne nettleseren.</p><button class="primary">Lagre prompt</button></form>');
 let f=$('form');for(let k of ['name','app','type','desc','prompt'])if(o[k])f.elements[k].value=o[k];
-f.onsubmit=e=>{e.preventDefault();let a=Object.fromEntries(new FormData(f));if(!a.name.trim()||!a.prompt.trim())return $('status').textContent='Fyll ut tittel og prompt.';a.n=a.type==='Bilde'?12:13;if(mine)Object.assign(o,a);else own.unshift({...a,id:'u'+Date.now()});persist();$('modal').close();reset();tab=2;render();notify('Prompt lagt i Mine egne')}}
+let tool=f.elements.app,kind=f.elements.type;
+if(!o.id){tool.value=$('app').value||'Begge';kind.value=$('kind').value||'Bilde'}
+tool.onchange=()=>{if(tool.value==='Suno')kind.value=music;else if(kind.value===music)kind.value='Bilde'};
+kind.onchange=()=>{if(kind.value===music)tool.value='Suno';else if(tool.value==='Suno')tool.value='Begge'};
+f.onsubmit=e=>{e.preventDefault();let a=Object.fromEntries(new FormData(f));if(!a.name.trim()||!a.prompt.trim())return $('status').textContent='Fyll ut tittel og prompt.';a.n=a.type===music?13:a.type==='Bilde'?12:11;if(mine)Object.assign(o,a);else own.unshift({...a,id:'u'+Date.now()});persist();$('modal').close();reset();tab=2;render();notify('Prompt lagt i Mine egne')}}
 $('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data()],{type:'application/json'}));a.download='mine-prompter.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
 $('load').onclick=()=>$('file').click();$('file').onchange=async e=>{let f=e.target.files[0];if(!f)return;e.target.value='';try{let old=own,prev=stars;restore(await f.text());own.push(...old.filter(o=>!own.some(x=>x.id===o.id)));stars=[...new Set([...stars,...prev])];persist();reset();notify('Kopi importert')}catch{alert('Velg en gyldig JSON-kopi fra biblioteket.')}};
-$('close').onclick=()=>$('modal').close();$('add').onclick=()=>edit();$('q').oninput=$('kind').onchange=$('app').onchange=render;render();
+$('close').onclick=()=>$('modal').close();$('add').onclick=()=>edit();$('q').oninput=render;
+$('app').onchange=()=>{if($('app').value==='Suno')$('kind').value=music;else{if(tab===3)tab=0;if($('kind').value===music)$('kind').value=''}render()};
+$('kind').onchange=()=>{if($('kind').value===music)$('app').value='Suno';else{if(tab===3)tab=0;if($('app').value==='Suno')$('app').value=''}render()};render();
 </script></html>
